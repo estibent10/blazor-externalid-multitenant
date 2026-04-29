@@ -1,0 +1,16 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Api/">
+    <Project Path="src/Api/BlazorExternalIdMultitenant.Api.csproj" />
+  </Folder>
+  <Folder Name="/src/AuthExtension/">
+    <Project Path="src/AuthExtension/BlazorExternalIdMultitenant.AuthExtension.csproj" />
+  </Folder>
+  <Folder Name="/src/Client/">
+    <Project Path="src/Client/BlazorExternalIdMultitenant.Client.csproj" />
+  </Folder>
+  <Folder Name="/tests/" />
+  <Folder Name="/tests/AuthExtension.Tests/">
+    <Project Path="tests/AuthExtension.Tests/BlazorExternalIdMultitenant.AuthExtension.Tests.csproj" />
+  </Folder>
+</Solution>

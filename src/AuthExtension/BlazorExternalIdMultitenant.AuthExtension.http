@@ -1,0 +1,6 @@
+@BlazorExternalIdMultitenant.AuthExtension_HostAddress = http://localhost:5231
+
+GET {{BlazorExternalIdMultitenant.AuthExtension_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
