@@ -1,0 +1,56 @@
+﻿@page "/"
+@using Microsoft.AspNetCore.Components.Authorization
+@using Microsoft.AspNetCore.Authorization
+@attribute [Authorize]
+@inject AuthenticationStateProvider AuthStateProvider
+@inject NavigationManager Navigation
+
+<PageTitle>Inicio</PageTitle>
+
+<h2>Bienvenido</h2>
+
+<AuthorizeView>
+    <Authorized>
+        <p>Estás autenticado como: <strong>@context.User.Identity?.Name</strong></p>
+
+        <h4>Claims del token</h4>
+        <table class="table table-sm table-bordered">
+            <thead>
+                <tr><th>Tipo</th><th>Valor</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var claim in context.User.Claims)
+                {
+                    <tr>
+                        <td><code>@claim.Type</code></td>
+                        <td>@claim.Value</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <AuthorizeView Roles="Admin" Context="adminCtx">
+            <Authorized>
+                <div class="alert alert-success" role="alert">
+                    ✅ Tienes el rol <strong>Admin</strong>.
+                </div>
+            </Authorized>
+            <NotAuthorized>
+                <div class="alert alert-info" role="alert">
+                    ℹ️ No tienes el rol <strong>Admin</strong> en esta organización.
+                </div>
+            </NotAuthorized>
+        </AuthorizeView>
+
+        <button class="btn btn-outline-secondary mt-3" @onclick="ChangeOrg">
+            Cambiar de organización
+        </button>
+    </Authorized>
+</AuthorizeView>
+
+@code {
+    private void ChangeOrg()
+    {
+        Navigation.NavigateTo("/login", forceLoad: false);
+    }
+}
